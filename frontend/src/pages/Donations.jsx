@@ -1,7 +1,8 @@
 import { useEffect, useReducer } from 'react'
 import { donations, campaigns } from '../services/api'
-import DonationForm from '../components/DonationForm'
-import DonationTable from '../components/DonationTable'
+import DonationForm from '../components/molecules/DonationForm'
+import DonationTable from '../components/molecules/DonationTable'
+import AlertMessage from '../components/atoms/AlertMessage'
 
 const initialState = {
   donationList: [],
@@ -172,23 +173,13 @@ function Donations() {
         </button>
       </div>
 
-      {successMsg && (
-        <div className="alert alert-success alert-dismissible py-2 fade show">
-          {successMsg}
-          <button type="button" className="btn-close" onClick={() => dispatch({ type: 'SET_SUCCESS', payload: '' })} aria-label="Cerrar mensaje de éxito" />
-        </div>
-      )}
-      {errorMsg && (
-        <div className="alert alert-danger alert-dismissible py-2 fade show">
-          {errorMsg}
-          <button type="button" className="btn-close" onClick={() => dispatch({ type: 'SET_ERROR', payload: '' })} aria-label="Cerrar mensaje de error" />
-        </div>
-      )}
+      <AlertMessage type="success" message={successMsg} onClose={() => dispatch({ type: 'SET_SUCCESS', payload: '' })} />
+      <AlertMessage type="danger" message={errorMsg} onClose={() => dispatch({ type: 'SET_ERROR', payload: '' })} />
 
       {showForm && (
         <DonationForm 
           formData={formData} 
-          setFormData={(newData) => dispatch({ type: 'SET_FORM_DATA', payload: newData })} // Note: I need to add SET_FORM_DATA to reducer
+          setFormData={(newData) => dispatch({ type: 'SET_FORM_DATA', payload: newData })}
           handleSubmit={handleSubmit} 
           submitting={submitting} 
           editingId={editingId} 

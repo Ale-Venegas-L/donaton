@@ -1,8 +1,8 @@
 import { useEffect, useReducer } from 'react'
 import { volunteers, campaigns } from '../services/api'
-import {  } from '../utils/format'
-import VolunteerForm from '../components/VolunteerForm'
-import VolunteerTable from '../components/VolunteerTable'
+import VolunteerForm from '../components/molecules/VolunteerForm'
+import VolunteerTable from '../components/molecules/VolunteerTable'
+import AlertMessage from '../components/atoms/AlertMessage'
 
 const initialState = {
   volunteerList: [],
@@ -171,20 +171,8 @@ function Volunteers() {
         </button>
       </div>
 
-      {successMsg && (
-        <div className="alert alert-success alert-dismissible py-2 fade show">
-          {successMsg}
-           <button type="button" className="btn-close" onClick={() => dispatch({ type: 'SET_SUCCESS', payload: '' })} aria-label="Cerrar mensaje de éxito" />
-
-        </div>
-      )}
-      {errorMsg && (
-        <div className="alert alert-danger alert-dismissible py-2 fade show">
-          {errorMsg}
-           <button type="button" className="btn-close" onClick={() => dispatch({ type: 'SET_ERROR', payload: '' })} aria-label="Cerrar mensaje de error" />
-
-        </div>
-      )}
+      <AlertMessage type="success" message={successMsg} onClose={() => dispatch({ type: 'SET_SUCCESS', payload: '' })} />
+      <AlertMessage type="danger" message={errorMsg} onClose={() => dispatch({ type: 'SET_ERROR', payload: '' })} />
 
       {showForm && (
         <VolunteerForm 

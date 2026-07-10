@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
-import { StatCard } from '../components/StatCard'
-import RecentDonations from '../components/RecentDonations'
-import QuickActions from '../components/QuickActions'
+import { StatCard } from '../components/atoms/StatCard'
+import RecentDonations from '../components/organisms/RecentDonations'
+import QuickActions from '../components/organisms/QuickActions'
 
 function Home() {
   useEffect(() => {

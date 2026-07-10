@@ -24,7 +24,7 @@ class CampaignModelTest {
     }
 
     @Test
-    void whenNomeEmptyThenValidationFails() {
+    void whenNameEmptyThenValidationFails() {
         CampaignModel campaign = new CampaignModel();
         campaign.setNombre("");
         campaign.setDescripcion("Description");

@@ -85,7 +85,7 @@ class DonationServiceTest {
     }
 
     @Test
-    void createDonation_WhenMonetaryMissingData_ShouldThrowException() {
+    void monetaryAmount_WhenNull_ShouldThrowException() {
         DonationRequest request = new DonationRequest();
         request.setCampaignId(1L);
         request.setType("MONETARY");

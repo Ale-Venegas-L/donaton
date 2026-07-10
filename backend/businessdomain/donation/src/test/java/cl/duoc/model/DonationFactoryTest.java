@@ -26,7 +26,22 @@ class DonationFactoryTest {
     }
 
     @Test
-    void createDonation_WithUnsupportedType_ShouldThrowException() {
-        // placeholder
+    void createDonationFromData_WithMissingMonetaryParameters_ShouldThrowException() {
+        CampaignModel campaign = new CampaignModel();
+        assertThrows(IllegalArgumentException.class, () ->
+            DonationFactory.createDonationFromData(
+                DonationFactory.DonationType.MONETARY, campaign, "Donor", "Desc"
+            )
+        );
+    }
+
+    @Test
+    void createDonationFromData_WithMissingObjectParameters_ShouldThrowException() {
+        CampaignModel campaign = new CampaignModel();
+        assertThrows(IllegalArgumentException.class, () ->
+            DonationFactory.createDonationFromData(
+                DonationFactory.DonationType.OBJECT, campaign, "Donor", "Desc"
+            )
+        );
     }
 }
